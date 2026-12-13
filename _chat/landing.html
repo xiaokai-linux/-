@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线性代数 · 期末复习 · AI 助教</title>
+<style>
+:root{
+  --paper:#fbf9f4; --card:#fff; --ink:#22201d; --muted:#7c7466; --faint:#a49b8b;
+  --line:#e4ded0; --line-2:#d9d2c3; --red:#a8352a; --gold:#b98a2f;
+  --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --shadow:0 12px 30px rgba(60,48,30,.10);
+}
+html[data-theme="dark"]{
+  --paper:#15130f; --card:#1d1a15; --ink:#eee7d9; --muted:#a79c88; --faint:#7d7364;
+  --line:#302b22; --line-2:#3d372c; --red:#e06454; --gold:#d3a75f;
+  --shadow:0 14px 34px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.85 var(--serif)}
+.wrap{max-width:860px;margin:0 auto;padding:56px 24px 80px}
+h1{font-size:30px;line-height:1.35;margin:0 0 6px;letter-spacing:.01em}
+h1 b{color:var(--red)}
+.lede{color:var(--muted);font-size:14.5px;margin:0 0 34px;font-family:var(--sans)}
+.cards{display:grid;gap:14px}
+a.card{
+  display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);
+  border-radius:14px;background:var(--card);text-decoration:none;color:inherit;box-shadow:var(--shadow);
+  transition:transform .16s ease,border-color .16s ease;
+}
+a.card:hover{transform:translateY(-2px);border-color:var(--red)}
+.num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font:700 15px/1 var(--sans);background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.card h2{font:700 17px/1.5 var(--serif);margin:0 0 2px}
+.card p{margin:0;color:var(--muted);font-size:13.5px;font-family:var(--sans);line-height:1.7}
+.panel{margin-top:34px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.panel h3{font:700 15px/1.6 var(--sans);margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.dot.ok{background:#2f8455}.dot.bad{background:var(--red)}
+.panel p{margin:0 0 8px;font-size:13.5px;color:var(--muted);font-family:var(--sans);line-height:1.75}
+kbd{font:600 12px/1 var(--sans);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:3px 6px;background:var(--paper)}
+.foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;font-family:var(--sans);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+a{color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>线性代数 · <b>期末复习</b></h1>
+  <p class="lede">三份讲义 + 页面右侧的 DeepSeek AI 助教（点右下角「AI 助教」或按 <kbd>Alt</kbd>+<kbd>J</kbd>）</p>
+
+  <div class="cards">
+    <a class="card" href="01_线性代数知识总结与思维导图.html">
+      <span class="num">01</span>
+      <div><h2>知识总结与思维导图</h2><p>五章知识点、思维导图与知识图谱，配合 AI 面板边看边问。</p></div>
+    </a>
+    <a class="card" href="02_线性代数期末练习与自测.html">
+      <span class="num">02</span>
+      <div><h2>期末练习与自测 56 题</h2><p>分级练习与详解；卡住时直接把题干丢给 AI 助教追问思路。</p></div>
+    </a>
+    <a class="card" href="03_线性代数考前60分钟速览.html">
+      <span class="num">03</span>
+      <div><h2>考前 60 分钟速览</h2><p>五章一张表，最后过一遍的清单式复习。</p></div>
+    </a>
+  </div>
+
+  <div class="panel">
+    <h3><span class="dot" id="dot"></span>AI 助教 · 本机后端</h3>
+    <p id="state">正在检查服务状态…</p>
+    <p>API Key 只保存在本机 <code>_chat\data\config.json</code>，由本机转发请求，浏览器里没有明文，也不用每次打开都填。</p>
+    <p>服务没起来时：双击 <code>_chat\start.cmd</code>（或 <code>node _chat\server.mjs</code>），再刷新页面。</p>
+  </div>
+
+  <div class="foot">
+    <span>DeepSeek API · 官方 chat-demo 组件</span>
+    <span>本机运行，数据不出内网</span>
+  </div>
+</div>
+<script>
+fetch('/api/status', { cache: 'no-store' })
+  .then(function (r) { return r.json() })
+  .then(function (s) {
+    var dot = document.getElementById('dot')
+    var state = document.getElementById('state')
+    dot.className = 'dot ' + (s.hasKey ? 'ok' : 'bad')
+    state.textContent = s.hasKey
+      ? '服务正常，已保存 Key（' + s.keyMask + '），上游 ' + s.upstream + '。直接打开任意讲义，右下角即可提问。'
+      : '服务正常，但还没保存 API Key。打开任意讲义 → 右下角「AI 助教」→ 填一次即可。'
+    if (!s.appReady) {
+      state.textContent += '（聊天前端尚未构建：在 chat-demo-mobile 里执行 npm run embed）'
+    }
+  })
+  .catch(function () {
+    document.getElementById('dot').className = 'dot bad'
+    document.getElementById('state').textContent = '后端未启动：请先运行 _chat\\start.cmd，再刷新本页。'
+  })
+</script>
+</body>
+</html>
