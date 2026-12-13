@@ -4,6 +4,7 @@ try {
   var theme = q.get('theme');
   if (theme === 'dark' || theme === 'light') localStorage.setItem('chat-demo:theme-preference', theme);
   localStorage.setItem('chat-demo:mobile-runtime', JSON.stringify({ backendUrl: '', apiOrigin: '', mode: 'relay', token: null, model: null, updatedAt: Date.now() }));
+  if (q.get('reset') === '1') localStorage.removeItem('chat-demo:api-key');
   if (!localStorage.getItem('chat-demo:api-key')) localStorage.setItem('chat-demo:api-key', 'local-proxy');
 } catch (e) {}
 </script><script defer src="static/js/main.7ea12fb1.js"></script><link href="static/css/main.21cf6fb4.css" rel="stylesheet"></head><body><div id="root"></div></body></html>

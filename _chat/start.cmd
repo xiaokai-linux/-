@@ -1,13 +1,12 @@
 @echo off
 chcp 65001 >nul
-title 线性代数 · AI 助教 本地服务
+title 线性代数 · AI 助教 本机服务
 cd /d "%~dp0"
 
 where node >nul 2>nul
 if errorlevel 1 (
   echo.
-  echo   没有找到 Node.js。
-  echo   装一个 LTS 版本即可：https://nodejs.org/zh-cn
+  echo   没有找到 Node.js。装一个 LTS 版本即可：https://nodejs.org/zh-cn
   echo.
   pause
   exit /b 1

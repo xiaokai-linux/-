@@ -67,8 +67,9 @@ a{color:var(--red)}
   <div class="panel">
     <h3><span class="dot" id="dot"></span>AI 助教 · 本机后端</h3>
     <p id="state">正在检查服务状态…</p>
-    <p>API Key 只保存在本机 <code>_chat\data\config.json</code>，由本机转发请求，浏览器里没有明文，也不用每次打开都填。</p>
+    <p>API Key 以 <b>AES-256-GCM</b> 加密保存在本机（<code>_chat\data\config.json</code> 是密文，主密钥在同目录 <code>secret.key</code>），由本机转发请求，浏览器里没有明文，也不用每次打开都填。</p>
     <p>服务没起来时：双击 <code>_chat\start.cmd</code>（或 <code>node _chat\server.mjs</code>），再刷新页面。</p>
+    <p>手机上用：电脑双击 <code>_chat\start-lan.cmd</code>，手机连同一个 Wi-Fi，打开控制台里打印的 <code>http://192.168.x.x:8099/</code>。</p>
   </div>
 
   <div class="foot">
@@ -84,8 +85,10 @@ fetch('/api/status', { cache: 'no-store' })
     var state = document.getElementById('state')
     dot.className = 'dot ' + (s.hasKey ? 'ok' : 'bad')
     state.textContent = s.hasKey
-      ? '服务正常，已保存 Key（' + s.keyMask + '），上游 ' + s.upstream + '。直接打开任意讲义，右下角即可提问。'
-      : '服务正常，但还没保存 API Key。打开任意讲义 → 右下角「AI 助教」→ 填一次即可。'
+      ? '服务正常，Key 已加密保存（' + s.keyMask + '），上游 ' + s.upstream + '。直接打开任意讲义，右下角即可提问。'
+      : s.keyBroken
+        ? '服务正常，但保存的密文解不开（secret.key 丢失）。打开任意讲义 → 右下角「AI 助教」→ 重新填一次。'
+        : '服务正常，但还没保存 API Key。打开任意讲义 → 右下角「AI 助教」→ 填一次即可。'
     if (!s.appReady) {
       state.textContent += '（聊天前端尚未构建：在 chat-demo-mobile 里执行 npm run embed）'
     }

@@ -1,2 +1,2 @@
-# 运行时生成的东西：API Key 明文，别提交
+# 运行时生成：config.json 里是密文，secret.key 是解开它的主密钥，都不要提交
 data/
